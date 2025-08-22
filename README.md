@@ -3,7 +3,7 @@ BrowseComp Analysis Project is a Python-based Jupyter notebook workflow for anal
 Key Features
 Structured problem parsing: Loads and processes tabular problem datasets with fields like problem, answer, topic, and length.
 
-Safety-first handling: Detects and avoids revealing benchmark or canary data in plain text; focuses on metadata-driven summaries.
+Safety-first handling: Detects and avoids revealing benchmark or canary data in plain text; focuses on metadata-driven summaries
 
 Task-oriented evaluation: Supports per-topic analysis (e.g., Art, Sports) and length-aware scoring/aggregation.
 
