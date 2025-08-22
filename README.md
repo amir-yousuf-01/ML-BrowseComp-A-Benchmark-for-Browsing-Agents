@@ -1,122 +1,85 @@
-BrowseComp Analysis Project is a Python-based Jupyter notebook workflow for analyzing benchmark-style problems across domains (e.g., Art, Sports), extracting metadata, and producing concise, structured answers. It is designed to help beginners and intermediate practitioners work with encoded or obfuscated benchmark data safely while enforcing safeguards that prevent leakage of sensitive or canary content.
+📑 Full Project Summary: Problem Topic Classification using NLP & ML
 
-Key Features
-Structured problem parsing: Loads and processes tabular problem datasets with fields like problem, answer, topic, and length.
+This project focuses on classifying problem statements into predefined topics using Natural Language Processing (NLP) and Machine Learning (ML) techniques. Below is the step-by-step pipeline of the script:
 
-Safety-first handling: Detects and avoids revealing benchmark or canary data in plain text; focuses on metadata-driven summaries
+🔹 1. Data Loading & Exploration
 
-Task-oriented evaluation: Supports per-topic analysis (e.g., Art, Sports) and length-aware scoring/aggregation.
+Imported the dataset browse_comp_data_set.csv using Pandas.
 
-Reproducible notebook workflow: Clear, stepwise cells for data loading, validation, processing, and reporting.
+Checked shape, info, missing values, and duplicates to understand dataset quality.
 
-Extensible design: Easy to plug in new topics, new encodings, or custom scoring logic.
+Explored descriptive statistics to get an overview of text lengths and topics.
 
-What the Project Does
-Ingests a dataset of problems and answers where content may be encoded or compressed to prevent plain-text leakage.
+🔹 2. Exploratory Data Analysis (EDA)
 
-Validates the presence of columns such as:
+Distribution of Topics: Visualized the count of different problem_topic categories using Seaborn.
 
-problem
+Problem Length Analysis:
 
-answer
+Histogram of character lengths of problem statements.
 
-problem_topic
+Boxenplot showing variation of text lengths across problem topics.
 
-canary
+Word Frequency Analysis:
 
-problem_length
+Extracted the top 25 most frequent tokens using CountVectorizer.
 
-Performs topic-wise filtering and descriptive statistics (counts, lengths, distribution).
+Displayed them in a bar chart to reveal common keywords.
 
-Generates safe summaries and high-level insights without decoding or exposing protected text.
+🔹 3. Feature Engineering
 
-Provides hooks to compute metrics (e.g., average problem length per topic) and to export reports.
+Converted raw text into numerical features using:
 
-Intended Use Cases
-Building safe evaluation pipelines for question–answer or reasoning benchmarks.
+CountVectorizer (word frequency-based representation).
 
-Performing exploratory analysis of benchmark structure (topics, lengths, coverage) without accessing raw contents.
+TF-IDF Vectorizer (term importance scaling).
 
-Preparing dashboards or reports that track dataset composition and changes over time.
+🔹 4. Model Building & Training
 
-Repository Structure (suggested)
-notebooks/
+Two ML models were developed to classify the problem topics:
 
-BrowseComp-Analysis-Project.ipynb — main analysis notebook
+Pipeline 1 – Naive Bayes Classifier
 
-data/
+CountVectorizer + MultinomialNB.
 
-input/ — source CSV/Parquet files (not committed)
+Trained on X_train, evaluated on X_test.
 
-output/ — generated summaries and reports
+Pipeline 2 – Logistic Regression Classifier
 
-src/
+TF-IDF Vectorizer + Logistic Regression.
 
-data_io.py — loaders and validators
+Balanced class weights and increased iterations for better convergence.
 
-analysis.py — topic-wise stats and metrics
+🔹 5. Model Evaluation
 
-reporting.py — safe summarization/export utilities
+Accuracy Scores: Reported model performance in percentage terms.
 
-README.md — project overview and setup
+Classification Reports: Precision, recall, and F1-scores for each problem topic.
 
-requirements.txt — Python dependencies
+Confusion Matrix Heatmaps: Visual comparison of predicted vs. actual labels for both models.
 
-Getting Started
-Clone the repo and open the notebook:
+🔹 6. Results & Insights
 
-Use Jupyter or VS Code with the Python extension.
+Naive Bayes: Fast and efficient baseline model for topic classification.
 
-Create and activate a virtual environment.
+Logistic Regression: Achieved better accuracy and balanced performance across multiple categories.
 
-Install dependencies:
+Key Insight: Logistic Regression with TF-IDF captured topic-specific word importance more effectively than Naive Bayes.
 
-pip install -r requirements.txt
+🔹 7. Applications
 
-Place input data in data/input/ with required columns.
+This project can be applied in:
 
-Run the notebook cells from top to bottom to:
+📞 Customer Support: Auto-tagging queries by category.
 
-Validate data schema
+🎓 Education Platforms: Sorting questions into subjects/topics.
 
-Explore topic distributions
+🖥 Helpdesk Automation: Prioritizing tickets based on issue type.
 
-Generate safe summaries and metrics
+✅ Final Note
 
-Export results to data/output/
+This project demonstrates a complete NLP + ML pipeline: from EDA → text preprocessing → feature extraction → model training → evaluation → visualization.
+It highlights the practical use of machine learning for text classification with real-world applicability.
 
-Data Requirements
-Tabular file (CSV/Parquet) with columns:
-
-problem (encoded/obfuscated)
-
-answer (encoded/obfuscated)
-
-problem_topic (e.g., Art, Sports)
-
-canary (flag or marker text to prevent leakage)
-
-problem_length (integer)
-
-Do not commit raw benchmark data to the repository.
-
-Safety and Compliance
-The notebook is designed to avoid revealing “BENCHMARK DATA SHOULD NEVER APPEAR AS PLAIN TEXT” content.
-
-All analysis is performed on metadata or encoded content; decoding steps are intentionally omitted.
-
-Users should review outputs before publication to ensure no sensitive content is exposed.
-
-Customization
-Add new topics: extend filters and grouping keys.
-
-Add metrics: implement functions for topic-level statistics in src/analysis.py.
-
-Reporting: customize export formats (CSV/JSON) and summaries in src/reporting.py.
-
-Example Outputs
-Topic coverage table (counts per topic).
-
-Length distribution per topic (min/mean/max).
-
-Safe summary files describing dataset composition without revealing raw items.
+👉 In short:
+It’s an NLP text classification project using Naive Bayes and Logistic Regression with strong emphasis on EDA, word frequency analysis, feature engineering, and performance evaluation.
